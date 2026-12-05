@@ -1,0 +1,40 @@
+HOOKS (replace 'bl sub_823D9B18' with 'bl 829D6430'):
+  8225C7B0: 4817D369 -> 48779C81
+  82260F6C: 48178BAD -> 487754C5
+
+NEW CODE at 829D6430 (padding after .text):
+  829D6430: 7D8802A6  mflr r12
+  829D6434: 9181FFF8  stw r12,-8(r1)
+  829D6438: 9421FF90  stwu r1,-0x70(r1)
+  829D643C: 90610050  stw r3,0x50(r1)          ; out ptr
+  829D6440: 90810054  stw r4,0x54(r1)          ; pad slot
+  829D6444: 4BA036D5  bl sub_823D9B18          ; original lookup
+  829D6448: 80810054  lwz r4,0x54(r1)
+  829D644C: 28040003  cmplwi r4,3
+  829D6450: 41810050  bgt done                 ; only pad slots 0-3
+  829D6454: 38610058  addi r3,r1,0x58
+  829D6458: 3C80829D  lis r4,hi(S0)            ; "analog"
+  829D645C: 388464F0  addi r4,r4,lo(S0)
+  829D6460: 4BB3C539  bl sub_82512998          ; make Symbol
+  829D6464: 81430000  lwz r10,0(r3)
+  829D6468: 81210050  lwz r9,0x50(r1)
+  829D646C: 81090000  lwz r8,0(r9)             ; symbol returned by lookup
+  829D6470: 7C085040  cmplw r8,r10
+  829D6474: 4082002C  bne done                 ; not 'analog' -> leave alone
+  829D6478: 80810054  lwz r4,0x54(r1)
+  829D647C: 54841838  rlwinm r4,r4,3,0,28      ; slot*8
+  829D6480: 3CA0829D  lis r5,hi(S1)            ; "analog0"..
+  829D6484: 38A564F8  addi r5,r5,lo(S1)
+  829D6488: 7C842A14  add r4,r4,r5
+  829D648C: 38610058  addi r3,r1,0x58
+  829D6490: 4BB3C509  bl sub_82512998          ; Symbol 'analogN'
+  829D6494: 81630000  lwz r11,0(r3)
+  829D6498: 81210050  lwz r9,0x50(r1)
+  829D649C: 91690000  stw r11,0(r9)            ; replace result
+  829D64A0: 80610050  lwz r3,0x50(r1)          ; done
+  829D64A4: 38210070  addi r1,r1,0x70
+  829D64A8: 8181FFF8  lwz r12,-8(r1)
+  829D64AC: 7D8803A6  mtlr r12
+  829D64B0: 4E800020  blr
+
+STRINGS at 829D64F0: analog, analog0, analog1, analog2, analog3 (8 bytes each)

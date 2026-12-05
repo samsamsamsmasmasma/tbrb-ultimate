@@ -32,7 +32,7 @@ A mod for The Beatles Rock Band on every platform that makes the game more much 
 * Autoplay in every game mode, with overdrive deploying during autoplay (this fork)
 * Per-controller instrument choice for up to 4 plain Xbox 360 pads (this fork, Xbox 360 only)
 * Adjustable overdrive deploy threshold in the mod menu (this fork)
-* Optional autoplay hammer-on/pull-off test (this fork, experimental)
+* Autoplay plays hammer-ons/pull-offs without strumming (this fork)
 
 ## Changes in this fork
 
@@ -57,13 +57,13 @@ Each of up to 4 plain Xbox pads can be set to Default (vocals/mic path), Guitar,
 * `_ark/ui/ultimate_funcs.dta`: new `apply_od_thresh` writes `$od_thresh` into `scoring.band_energy.deploy_threshold` (defined in `_ark/config/scoring.dta`); called from `modifier_funcs` at startup and when changed.
 * `_ark/ui/ulti_settings_rw.dta`: saved/loaded as `overdrive_threshold` in `ulti_settings`.
 * `_ark/ui/overshell.dta`: `ulti_od_label`, `ulti_cycle_od_thresh`, menu row and `SELECT_MSG` case; text tokens `os_odthr10/25/50/75/100` in `locale_mod.dta`.
-* Not yet verified: whether the engine re-reads the threshold live or only at startup.
+* Tested on Xbox 360: changing the threshold in the menu works.
 
 ### Build dependency: buildark vendored
 `dependencies/buildark/buildark.py` is now committed directly (copied from ultimate-mods-rb/buildark at commit `98a8a25`, the version the submodule was pinned to) instead of being a git submodule. A ZIP download or plain clone of this fork now has everything the `_build_*.py` scripts import. The `.gitmodules` file was removed.
 
-### 4. Experimental: autoplay hammer-ons/pull-offs
-`modifier_funcs` sets `$auto_hopos TRUE`, the script variable the engine's autoplay code reads. Intended to stop autoplay strumming HOPO notes. Test pending; remove that line to revert.
+### 4. Autoplay hammer-ons/pull-offs
+`modifier_funcs` sets `$auto_hopos TRUE`, the script variable the engine's autoplay code reads. Makes autoplay play HOPO notes by fretting only instead of strumming them. Tested on Xbox 360 and working; remove that line to revert.
 
 ## Credit
 This project is based off The Beatles Rock Band Deluxe which is a mod created by [Milohax](https://github.com/hmxmilohax) please check out their work this mod would not have happened if they didn't exist

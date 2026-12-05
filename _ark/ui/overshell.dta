@@ -349,11 +349,40 @@
 ;
 ;
 
+{func
+   ulti_pad_inst_label
+   ($pad)
+   {switch
+      {elem
+         {find $syscfg joypad instrument_mapping {elem (analog0 analog1 analog2 analog3) $pad}}
+         1}
+      (kControllerGuitar {elem (os_pad_gtr1 os_pad_gtr2 os_pad_gtr3 os_pad_gtr4) $pad})
+      (kControllerDrum {elem (os_pad_drm1 os_pad_drm2 os_pad_drm3 os_pad_drm4) $pad})
+      {elem (os_pad_voc1 os_pad_voc2 os_pad_voc3 os_pad_voc4) $pad}}}
+{func
+   ulti_cycle_pad_inst
+   ($pad)
+   {do
+      ($key {elem (analog0 analog1 analog2 analog3) $pad})
+      {set_cnt_type
+         $key
+         {switch
+            {elem {find $syscfg joypad instrument_mapping $key} 1}
+            (kControllerGuitar kControllerDrum)
+            (kControllerDrum kControllerVocals)
+            kControllerGuitar}}}}
+
 #define CNT_MODIFIER_DATA
 ((
    os_remap_cnt
    #ifndef HX_WII
    os_force_inst_detec
+   #endif
+   #ifdef HX_XBOX
+   {ulti_pad_inst_label 0}
+   {ulti_pad_inst_label 1}
+   {ulti_pad_inst_label 2}
+   {ulti_pad_inst_label 3}
    #endif
    {if_else $padtar os_padtar1 os_padtar0}
    {if_else $paddrum os_paddrum1 os_paddrum0}
@@ -376,6 +405,20 @@
          (os_force_inst_detec
             {pop_and_goto_screen overshell_force_inst_detec_screen}
          )
+         #ifdef HX_XBOX
+         ((os_pad_inst1 os_pad_gtr1 os_pad_drm1 os_pad_voc1 os_pad_busy1)
+            {ulti_cycle_pad_inst 0}
+         )
+         ((os_pad_inst2 os_pad_gtr2 os_pad_drm2 os_pad_voc2 os_pad_busy2)
+            {ulti_cycle_pad_inst 1}
+         )
+         ((os_pad_inst3 os_pad_gtr3 os_pad_drm3 os_pad_voc3 os_pad_busy3)
+            {ulti_cycle_pad_inst 2}
+         )
+         ((os_pad_inst4 os_pad_gtr4 os_pad_drm4 os_pad_voc4 os_pad_busy4)
+            {ulti_cycle_pad_inst 3}
+         )
+         #endif
          ((os_padtar1 os_padtar0)
             {set $padtar {! $padtar}}
             {set $paddrum FALSE}

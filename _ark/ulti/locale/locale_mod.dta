@@ -128,6 +128,46 @@
    "Pad is Drums: ON")
 (os_paddrum0
    "Pad is Drums: OFF")
+(os_pad_inst1
+   "Controller 1: Other")
+(os_pad_gtr1
+   "Controller 1: Guitar")
+(os_pad_drm1
+   "Controller 1: Drums")
+(os_pad_voc1
+   "Controller 1: Default")
+(os_pad_busy1
+   "Controller 1: No Player Yet")
+(os_pad_inst2
+   "Controller 2: Other")
+(os_pad_gtr2
+   "Controller 2: Guitar")
+(os_pad_drm2
+   "Controller 2: Drums")
+(os_pad_voc2
+   "Controller 2: Default")
+(os_pad_busy2
+   "Controller 2: No Player Yet")
+(os_pad_inst3
+   "Controller 3: Other")
+(os_pad_gtr3
+   "Controller 3: Guitar")
+(os_pad_drm3
+   "Controller 3: Drums")
+(os_pad_voc3
+   "Controller 3: Default")
+(os_pad_busy3
+   "Controller 3: No Player Yet")
+(os_pad_inst4
+   "Controller 4: Other")
+(os_pad_gtr4
+   "Controller 4: Guitar")
+(os_pad_drm4
+   "Controller 4: Drums")
+(os_pad_voc4
+   "Controller 4: Default")
+(os_pad_busy4
+   "Controller 4: No Player Yet")
 (os_skipintro1
    "Skip Intro Movie: ON")
 (os_skipintro0

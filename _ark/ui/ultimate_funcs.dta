@@ -77,6 +77,12 @@
    set_cnt_type
    ($cnt $instr)
    {set_elem {find $syscfg joypad instrument_mapping $cnt} 1 $instr}
+   #ifdef HX_XBOX
+   {if {== $cnt analog}
+      {foreach
+         $pn (analog0 analog1 analog2 analog3)
+         {set_elem {find $syscfg joypad instrument_mapping $pn} 1 $instr}}}
+   #endif
 }
 {func
    set_cnt_mapping

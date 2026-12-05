@@ -59,6 +59,9 @@ Each of up to 4 plain Xbox pads can be set to Default (vocals/mic path), Guitar,
 * `_ark/ui/overshell.dta`: `ulti_od_label`, `ulti_cycle_od_thresh`, menu row and `SELECT_MSG` case; text tokens `os_odthr10/25/50/75/100` in `locale_mod.dta`.
 * Not yet verified: whether the engine re-reads the threshold live or only at startup.
 
+### Build dependency: buildark vendored
+`dependencies/buildark/buildark.py` is now committed directly (copied from ultimate-mods-rb/buildark at commit `98a8a25`, the version the submodule was pinned to) instead of being a git submodule. A ZIP download or plain clone of this fork now has everything the `_build_*.py` scripts import. The `.gitmodules` file was removed.
+
 ### 4. Experimental: autoplay hammer-ons/pull-offs
 `modifier_funcs` sets `$auto_hopos TRUE`, the script variable the engine's autoplay code reads. Intended to stop autoplay strumming HOPO notes. Test pending; remove that line to revert.
 

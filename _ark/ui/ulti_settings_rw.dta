@@ -54,6 +54,11 @@
                {elem {find $entry song_speed} 1}
             }
          }
+         {if {find $entry overdrive_threshold}
+            {set $od_thresh
+               {elem {find $entry overdrive_threshold} 1}
+            }
+         }
          {if {find $entry whammy_pitch_bending}
             {set $whammypb
                {elem {find $entry whammy_pitch_bending} 1}
@@ -352,6 +357,7 @@
             )
             (gameplay_settings
                (song_speed $speedmod)
+               (overdrive_threshold $od_thresh)
                (whammy_pitch_bending $whammypb)
                (track_muting $trkmuting)
                (disable_miss_sounds $nomisounds)

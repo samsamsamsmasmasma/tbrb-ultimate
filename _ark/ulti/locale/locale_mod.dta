@@ -252,6 +252,16 @@
    "Auto Kick: ON")
 (os_autokick0
    "Auto Kick: OFF")
+(os_odthr10
+   "Overdrive Threshold: 10%")
+(os_odthr25
+   "Overdrive Threshold: 25%")
+(os_odthr50
+   "Overdrive Threshold: 50% (default)")
+(os_odthr75
+   "Overdrive Threshold: 75%")
+(os_odthr100
+   "Overdrive Threshold: 100%")
 (nice_solo
    "Nice")
 (choke_solo

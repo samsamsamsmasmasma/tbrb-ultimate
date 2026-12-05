@@ -4,7 +4,11 @@
 #include ulti_settings_rw.dta
 #endif
 {func
+   apply_od_thresh
+   {set_elem {find $syscfg scoring band_energy deploy_threshold} 1 $od_thresh}}
+{func
    modifier_funcs
+   {apply_od_thresh}
    ; test: make autoplay use hammer-ons/pull-offs (the engine reads $auto_hopos; stock cheats_funcs sets it FALSE)
    {set $auto_hopos TRUE}
    {if $postfx

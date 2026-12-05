@@ -360,6 +360,22 @@
       (kControllerDrum {elem (os_pad_drm1 os_pad_drm2 os_pad_drm3 os_pad_drm4) $pad})
       {elem (os_pad_voc1 os_pad_voc2 os_pad_voc3 os_pad_voc4) $pad}}}
 {func
+   ulti_od_label
+   ()
+   {if_else {< $od_thresh 0.2} os_odthr10
+      {if_else {< $od_thresh 0.4} os_odthr25
+         {if_else {< $od_thresh 0.6} os_odthr50
+            {if_else {< $od_thresh 0.9} os_odthr75 os_odthr100}}}}}
+{func
+   ulti_cycle_od_thresh
+   ()
+   {set $od_thresh
+      {if_else {< $od_thresh 0.2} 0.25
+         {if_else {< $od_thresh 0.4} 0.5
+            {if_else {< $od_thresh 0.6} 0.75
+               {if_else {< $od_thresh 0.9} 1.0 0.1}}}}}
+   {apply_od_thresh}}
+{func
    ulti_cycle_pad_inst
    ($pad)
    {do
@@ -388,6 +404,7 @@
    {if_else $paddrum os_paddrum1 os_paddrum0}
    {if_else $secondkick os_secondkick1 os_secondkick0}
    {if_else $os_igc os_blnk {if_else $autokick os_autokick1 os_autokick0}}
+   {ulti_od_label}
 ))
 {new
    UIPanel
@@ -442,6 +459,9 @@
          )
          ((os_autokick1 os_autokick0)
             {set $autokick {! $autokick}}
+         )
+         ((os_odthr10 os_odthr25 os_odthr50 os_odthr75 os_odthr100)
+            {ulti_cycle_od_thresh}
          )
       }
       {$this lst_reset}

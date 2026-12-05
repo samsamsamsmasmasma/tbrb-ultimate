@@ -6,6 +6,9 @@
 ;sets default song speed 1.15 is 115%, 1.30 is 130% and so on.
 {set $speedmod 1.0}
 
+;overdrive deploy threshold (band energy needed before autoplay/deploy_if_possible fires). stock is 0.5
+{set $od_thresh 0.5}
+
 ;default highway length
 {set $hwlength 1.0}
 

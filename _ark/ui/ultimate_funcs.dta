@@ -5,6 +5,8 @@
 #endif
 {func
    modifier_funcs
+   ; test: make autoplay use hammer-ons/pull-offs (the engine reads $auto_hopos; stock cheats_funcs sets it FALSE)
+   {set $auto_hopos TRUE}
    {if $postfx
       #ifdef HX_WII {pp_override} #else {rnd toggle_all_postprocs} #endif}
    {if $padtar

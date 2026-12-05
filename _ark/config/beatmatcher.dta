@@ -21,12 +21,12 @@
          {handle
             (game beat)}})
    (downbeat
-      {if {&& $autokick {! {gamemode get online_play_required}}}
+      ; deploy overdrive (beatlemania) whenever it is available, so it also works during autoplay
+      ; (upstream only did this for drums when $autokick was on)
+      {if {! {gamemode get online_play_required}}
          {beatmatch foreach_active_player
             $player
-            {if {== {$player instrument} drum}
-               {$player deploy_if_possible}
-            }
+            {$player deploy_if_possible}
          }
       }
       {if_else

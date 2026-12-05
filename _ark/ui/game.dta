@@ -342,7 +342,8 @@
          FALSE})
    PAUSE_ON_MIC_DISCONNECT
    (enter
-      {if {'||' {gamemode in_mode theatre} {gamemode in_mode autoplay_mode}} {do {beatmatch foreach_active_player $player {$player set_auto_play enable}}}}
+      ; autoplay is enabled in every game mode (upstream only enabled it in theatre/autoplay_mode)
+      {beatmatch foreach_active_player $player {$player set_auto_play enable}}
       {unless {gamemode get online_play_required}
          {beatmatch set_kick_autoplay $autokick}}
       {$this set_showing TRUE}
